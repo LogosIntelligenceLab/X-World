@@ -4,44 +4,40 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#101b2b">
-  <title>X-World — Transferring Video Priors to Variable-View Robot Control</title>
-  <meta name="description" content="X-World transfers pretrained video representations to variable-view robot control. Explore the method, benchmark results, and six real-world bimanual manipulation demonstrations.">
+  <title>X-World: Transferring Video Priors to Cross-Embodiment Robot Control</title>
+  <meta name="description" content="X-World transfers video priors to cross-embodiment robot control. See LIBERO benchmark results and 14 real-robot demonstrations across three hardware configurations.">
   <meta property="og:type" content="website">
   <link rel="canonical" href="https://logosintelligencelab.github.io/X-World/">
   <meta property="og:url" content="https://logosintelligencelab.github.io/X-World/">
-  <meta property="og:title" content="X-World: Transferring Video Priors to Variable-View Robot Control">
-  <meta property="og:description" content="One video prior. Variable views. Robot actions. Explore X-World's method and real-robot demonstrations.">
-  <meta property="og:image" content="https://logosintelligencelab.github.io/X-World/assets/posters/pour-teapot.webp">
+  <meta property="og:title" content="X-World: Transferring Video Priors to Cross-Embodiment Robot Control">
+  <meta property="og:description" content="Variable-view video priors for robot control, with 14 demonstrations on two dual-arm UR5e setups and Unitree G1.">
+  <meta property="og:image" content="https://logosintelligencelab.github.io/X-World/assets/images/teaser.webp">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=447c0b3e21">
-  <link rel="preload" as="image" href="assets/posters/pour-teapot.webp" fetchpriority="high">
-  <script src="app.js?v=814e9f2c9f" defer></script>
+  <link rel="stylesheet" href="styles.css?v=0ff3acde17">
+  <link rel="preload" as="image" href="assets/posters/put-towels-in-basket.webp" fetchpriority="high">
+  <script src="app.js?v=48375e2546" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#project">Skip to content</a>
   <main>
     <section class="hero" id="home" aria-labelledby="hero-title">
-      <video id="hero-video" class="hero-video" autoplay muted loop playsinline preload="metadata" poster="assets/posters/pour-teapot.webp" aria-label="X-World real-robot demonstration: Pour teapot"><source src="assets/videos/pour-teapot.mp4" type="video/mp4"></video>
+      <video id="hero-video" class="hero-video" muted loop playsinline preload="metadata" poster="assets/posters/put-towels-in-basket.webp" aria-label="X-World real-robot demonstration: Put towels in a basket"><source src="assets/videos/put-towels-in-basket.mp4" type="video/mp4"></video>
       <div class="hero-shade"></div>
-      <div class="hero-top"><a href="https://github.com/LogosIntelligenceLab" target="_blank" rel="noopener" class="lab-mark">LOGOS <span>INTELLIGENCE LAB</span></a><a class="hero-paper" href="assets/papers/X-World.pdf" target="_blank" rel="noopener">Read the paper <span aria-hidden="true">↗</span></a></div>
+      <div class="hero-top"><a href="https://github.com/LogosIntelligenceLab" target="_blank" rel="noopener" class="lab-mark">LOGOS <span>INTELLIGENCE LAB</span></a></div>
       <div class="hero-content">
-        <p class="hero-kicker">VIDEO PRIORS. VARIABLE VIEWS. ROBOT ACTIONS.</p>
         <h1 id="hero-title">X-<span>World</span></h1>
-        <p class="hero-subtitle">Transferring Video Priors<br>to Variable-View Robot Control</p>
-        <div class="hero-tags"><span>Video-to-action transfer</span><span>Variable-view perception</span><span>Bimanual manipulation</span></div>
+        <p class="hero-subtitle">Transferring Video Priors<br>to Cross-Embodiment Robot Control</p>
       </div>
       <div class="hero-bottom">
-        <p class="hero-video-label"><span class="status-dot"></span><strong id="hero-task-name">Pour teapot</strong><span class="video-context">X-World · Dual-arm UR5e · Real-world rollout</span></p>
-        <div class="task-switcher" role="group" aria-label="Select featured X-World demonstration">
-          <button type="button" data-task="stack-bowl-and-block" aria-pressed="false">Stack bowl &amp; block</button>
-          <button type="button" data-task="bottle-to-trash" aria-pressed="false">Bottle to trash</button>
-          <button type="button" data-task="pour-teapot" aria-pressed="true">Pour teapot</button>
-          <button type="button" data-task="bowl-to-tray" aria-pressed="false">Bowl to tray</button>
-          <button type="button" data-task="stack-blocks" aria-pressed="false">Stack blocks</button>
-          <button type="button" data-task="clear-table" aria-pressed="false">Clear table</button>
+        <p class="hero-video-label"><span class="status-dot"></span><strong id="hero-task-name">Put towels in a basket</strong><span class="video-context" id="hero-platform">Unitree G1</span></p>
+        <div class="task-switcher platform-switcher" role="group" aria-label="Robot platform">
+          <button type="button" data-platform="unitree-g1" data-default-task="put-towels-in-basket" aria-controls="featured-tasks" aria-pressed="true">Unitree G1</button>
+          <button type="button" data-platform="side-mounted-ur5e" data-default-task="pour-teapot" aria-controls="featured-tasks" aria-pressed="false">Side-mounted UR5e</button>
+          <button type="button" data-platform="shared-frame-ur5e" data-default-task="towel-folding" aria-controls="featured-tasks" aria-pressed="false">Shared-frame UR5e</button>
         </div>
-        <div class="hero-actions"><a href="#highlights">Explore the project <span aria-hidden="true">↓</span></a><button id="hero-playback" type="button" aria-label="Pause featured video">Pause video</button></div>
+        <div class="task-switcher featured-tasks" id="featured-tasks" role="group" aria-label="Featured videos"></div>
+        <div class="hero-actions"><a href="#demos">Watch all 14 demos <span aria-hidden="true">↓</span></a><button id="hero-playback" type="button" aria-label="Play featured video">Play video</button></div>
         <p id="hero-video-status" class="sr-only" role="status" aria-live="polite"></p>
       </div>
     </section>
@@ -49,60 +45,135 @@
     <section class="highlights" id="highlights" aria-label="Project highlights">
       <div><p>Simulation benchmark</p><strong>98.5<span>%</span></strong><h2>LIBERO mean success</h2><small>Spatial · Object · Goal · Long</small></div>
       <div><p>Zero-shot generalization</p><strong>76.5<span>%</span></strong><h2>LIBERO-Plus success</h2><small>Seven distribution shifts · No further adaptation</small></div>
-      <div><p>Real-world manipulation</p><strong>81.7<span>%</span></strong><h2>Six bimanual tasks</h2><small>98 / 120 successful trials · 20 trials per task</small></div>
+      <div><p>Real-world evaluation</p><strong>81.7<span>%</span></strong><h2>Side-mounted dual-arm UR5e</h2><small>98 / 120 successful trials across six tasks</small></div>
     </section>
 
-    <nav class="section-nav" aria-label="Project sections"><a class="nav-brand" href="#home">X-World</a><div><a href="#method">Method</a><a href="#results">Results</a><a href="#demos">Demos</a><a href="#BibTeX">Citation</a></div><a class="nav-pdf" href="assets/papers/X-World.pdf" target="_blank" rel="noopener">Paper <span aria-hidden="true">↗</span></a></nav>
+    <nav class="section-nav" aria-label="Project sections"><a class="nav-brand" href="#home">X-World</a><div><a href="#method">Method</a><a href="#results">Results</a><a href="#demos">Demos</a><a href="#BibTeX">Citation</a></div></nav>
 
     <section class="project section container" id="project">
-      <p class="eyebrow">Robot learning / Video-to-action transfer</p>
       <h2 class="project-name">X-World</h2>
-      <p class="project-title">Transferring Video Priors<br class="desktop-break"> to Variable-View Robot Control</p>
+      <p class="project-title">Transferring Video Priors<br class="desktop-break"> to Cross-Embodiment Robot Control</p>
       <p class="authors"><span><a href="https://sulvxiangxin.github.io/" target="_blank" rel="noopener">Chun Gu</a><sup>1,2,3</sup></span><span><a href="https://waboutme.github.io/" target="_blank" rel="noopener">Xiaofei Wei</a><sup>1,2,3</sup></span><span><a href="https://openreview.net/profile?id=~Yiming_Chen9" target="_blank" rel="noopener">Yiming Chen</a><sup>2,3</sup></span><span><a href="https://juntongz.github.io/" target="_blank" rel="noopener">Juntong Zhang</a><sup>2,3</sup></span><span><a href="https://lzrobots.github.io/" target="_blank" rel="noopener">Li Zhang</a><sup>1,2,3†</sup></span></p>
       <p class="affiliations"><span><sup>1</sup> School of Data Science, Fudan University</span><span><sup>2</sup> Shanghai Innovation Institute</span><span><sup>3</sup> <a href="https://github.com/LogosIntelligenceLab" target="_blank" rel="noopener">Logos Intelligence Lab</a></span></p>
       <p class="correspondence"><sup>†</sup> Corresponding author: <a href="mailto:lizhangfd@fudan.edu.cn">lizhangfd@fudan.edu.cn</a></p>
-      <div class="resource-links"><a class="button button-dark" href="assets/papers/X-World.pdf" target="_blank" rel="noopener"><span aria-hidden="true">↗</span> Paper PDF</a><a class="button button-light" href="#demos"><span aria-hidden="true">▷</span> Real-robot demos</a><a class="button button-light" href="https://github.com/LogosIntelligenceLab/X-World" target="_blank" rel="noopener">GitHub</a><a class="button button-light" href="#BibTeX"><span aria-hidden="true">{ }</span> BibTeX</a></div>
-      <figure class="overview-figure"><button class="figure-zoom" data-zoom="assets/images/overview.webp" aria-label="Enlarge X-World architecture overview"><img src="assets/images/overview.webp" alt="X-World architecture: a pretrained video model processes variable-view histories and language; a Q-Former compresses visual features into tokens for an action diffusion transformer." width="2200" height="1056" loading="lazy"><span class="zoom-hint">View figure <span aria-hidden="true">↗</span></span></button><figcaption><strong>Transfer a video prior through a compact action interface.</strong> A variable-view video backbone supplies features to a layer-aligned Q-Former and a shared action expert.</figcaption></figure>
+      <div class="resource-links"><a class="button button-dark" href="https://arxiv.org/abs/2611.33914" target="_blank" rel="noopener"><span aria-hidden="true">↗</span> arXiv</a><a class="button button-light" href="https://github.com/LogosIntelligenceLab/X-World" target="_blank" rel="noopener">GitHub</a><a class="button button-light" href="#BibTeX"><span aria-hidden="true">{ }</span> BibTeX</a></div>
+      <figure class="overview-figure"><button class="figure-zoom" data-zoom="assets/images/teaser.webp" aria-label="Enlarge the three-platform teaser"><img src="assets/images/teaser.webp" alt="Rollout frames from two dual-arm UR5e setups and the Unitree G1 humanoid." width="2200" height="807" loading="lazy"><span class="zoom-hint">View figure <span aria-hidden="true">↗</span></span></button><figcaption>Task examples on three real-robot configurations. The UR5e setups perform bimanual manipulation, and the Unitree G1 performs whole-body manipulation.</figcaption></figure>
     </section>
 
     <section class="section abstract-section" id="abstract"><div class="container">
-      <div class="section-heading"><p class="eyebrow">01 / The problem &amp; our approach</p><h2>From watching the world<br>to acting in it.</h2></div>
-      <div class="abstract-text"><p>Video diffusion models capture object motion, contact, and task progression across diverse scenes. Transferring these representations to robot control requires handling different camera configurations, heterogeneous action spaces, and continuous execution.</p><p>We present <strong>X-World</strong>, a framework that connects a pretrained video backbone to a shared action expert through a fixed-length token sequence. A residual cross-view branch supports one, two, or three views while preserving pretrained per-view self-attention. A layer-aligned Q-Former compresses the visual representation, and dataset-specific projections retain each robot’s native state and action interface.</p><p>Training separates video adaptation from action-only pretraining, followed by joint target-domain post-training. At control time, a single backbone pass extracts visual features, while asynchronous action chunking supports execution. We evaluate the transfer on LIBERO, seven LIBERO-Plus distribution shifts, and six real-world bimanual tasks.</p></div>
+      <div class="section-heading"><h2>Abstract</h2></div>
+      <div class="abstract-text">
+        <p>Language-instructed manipulation requires robust closed-loop policies, but action-labeled robot trajectories are costly to collect and cover a limited range of settings. Human and robot videos offer complementary motion and interaction cues for learning across embodiments.</p>
+        <p><strong>X-World</strong> adapts a pretrained video diffusion backbone to variable camera views. A layer-aligned Q-Former summarizes hidden states in a fixed number of tokens, and a shared flow-matching action expert predicts action chunks. Dataset-specific projections connect the shared expert to each robot’s native state and action spaces. We first adapt the backbone on robot and human videos, then freeze it for action-only pretraining, and finally post-train on the target platform.</p>
+        <p>At inference, the model responds at about 20 Hz, and asynchronous real-time chunking overlaps policy updates with execution. X-World achieves 98.5% on LIBERO and 76.5% on zero-shot LIBERO-Plus. In real-robot trials, it averages 81.7% across six bimanual tasks on the side-mounted dual-arm UR5e. We also show qualitative rollouts on a shared-frame dual-arm UR5e and a Unitree G1 humanoid.</p>
+      </div>
     </div></section>
 
     <section class="section container" id="method">
-      <div class="section-heading"><p class="eyebrow">02 / Variable views, a shared interface</p><h2>Keep the video prior.<br>Connect it to control.</h2><p class="section-lead">Camera processing and action decoding meet through a fixed-length token sequence, allowing the two interfaces to adapt separately.</p></div>
-      <div class="method-layout"><figure><button class="figure-zoom" data-zoom="assets/images/multi-view-blocks.webp" aria-label="Enlarge the cross-view architecture comparison"><img src="assets/images/multi-view-blocks.webp" width="2200" height="1460" loading="lazy" alt="Comparison of LTX-Video, Genie-Envisioner, and X-World transformer blocks. X-World adds a zero-initialized residual cross-view branch and retains per-view self-attention."><span class="zoom-hint">View figure ↗</span></button><figcaption>Original per-view computation is retained; a zero-initialized residual branch adds cross-view fusion.</figcaption></figure><div class="method-notes"><article><span class="step-number">01</span><h3>Adapt across views</h3><p>Residual cross-view attention, view embeddings, randomized view order, and masked replication support heterogeneous camera inputs.</p></article><article><span class="step-number">02</span><h3>Compress the visual context</h3><p>A layer-aligned Q-Former aggregates backbone features into fixed-length tokens that condition the action expert.</p></article><article><span class="step-number">03</span><h3>Act in native coordinates</h3><p>Dataset-specific state and action projections connect a shared transformer to each robot’s native interface.</p></article></div></div>
-      <div class="training-stages" aria-label="Three training stages"><article><p>STAGE 01</p><h3>Video adaptation</h3><span>Learn variable-view video representations from robot and human videos.</span></article><article><p>STAGE 02</p><h3>Action pretraining</h3><span>Freeze the video backbone and learn the Q-Former and action expert from action-labeled trajectories.</span></article><article><p>STAGE 03</p><h3>Target-domain post-training</h3><span>Jointly update the model on LIBERO or real-world demonstrations with video and action supervision.</span></article></div>
+      <div class="section-heading"><h2>Method</h2><p class="section-lead">X-World adapts a pretrained video model to variable camera views and transfers its features to a shared action expert for cross-embodiment control.</p></div>
+      <figure class="overview-figure method-overview"><button class="figure-zoom" data-zoom="assets/images/overview.webp" aria-label="Enlarge the X-World architecture overview"><img src="assets/images/overview.webp" alt="Variable-view video backbone connected through a layer-aligned Q-Former to a shared flow-matching action expert with dataset-specific projections." width="2200" height="1045" loading="lazy"><span class="zoom-hint">View figure ↗</span></button><figcaption>Fixed-length visual tokens condition the shared action expert. Dataset-specific projections connect it to each robot’s native state and action spaces.</figcaption></figure>
+      <div class="method-layout">
+        <figure><button class="figure-zoom" data-zoom="assets/images/multi-view-blocks.webp" aria-label="Enlarge the cross-view architecture comparison"><img src="assets/images/multi-view-blocks.webp" width="2200" height="1262" loading="lazy" alt="Comparison of LTX-Video, Genie-Envisioner, and X-World transformer blocks. X-World adds a zero-initialized residual cross-view branch. The fourth panel shows training-time attention masks for one, two, and three views."><span class="zoom-hint">View figure ↗</span></button><figcaption>A zero-initialized residual branch adds cross-view fusion and preserves the pretrained per-view computation at initialization.</figcaption></figure>
+        <div class="method-notes">
+          <article><h3>Variable-view video backbone</h3><p>X-World retains per-view self-attention in LTX-Video and adds residual cross-view attention. View embeddings, randomized view order, and attention masks for replicated slots support one to three camera views.</p></article>
+          <article><h3>Layer-aligned Q-Former</h3><p>The Q-Former reads hidden states from the corresponding backbone layers and compresses them into a fixed-length sequence of tokens that conditions the action expert.</p></article>
+          <article><h3>Shared action expert</h3><p>A shared flow-matching transformer predicts 16-action chunks. Dataset-specific projections encode states and actions and decode the predicted actions in the robot’s native action space.</p></article>
+        </div>
+      </div>
+      <div class="training-stages" aria-label="Three training stages">
+        <article><p>STAGE 1</p><h3>Video adaptation</h3><span>Adapt the video backbone through future prediction on robot and human videos.</span></article>
+        <article><p>STAGE 2</p><h3>Action pretraining</h3><span>Freeze the video backbone and train the Q-Former, shared action expert, and dataset-specific projections on action-labeled trajectories.</span></article>
+        <article><p>STAGE 3</p><h3>Joint post-training</h3><span>Update all modules on target-domain trajectories with both video and action losses.</span></article>
+      </div>
+      <div class="method-inference">
+        <h3>Real-time inference</h3>
+        <p>A single video-backbone pass extracts features for the four-step action expert. With asynchronous real-time chunking, the robot executes queued actions while the policy predicts their continuation from the latest observations.</p>
+      </div>
     </section>
 
     <section class="section results-section" id="results"><div class="container">
-      <div class="section-heading"><p class="eyebrow">03 / Evaluation</p><h2>From benchmarks<br>to the real world.</h2><p class="section-lead">Benchmark performance, distribution shifts, and real-robot trials reveal complementary aspects of the transferred representation.</p></div>
+      <div class="section-heading"><h2>From benchmarks<br>to the real world.</h2><p class="section-lead">Benchmark performance, distribution shifts, and real-robot trials reveal complementary aspects of the transferred representation.</p></div>
       <div class="results-tabs" role="tablist" aria-label="Evaluation results"><button id="tab-real" role="tab" aria-selected="true" aria-controls="panel-real" tabindex="0">Real-world tasks</button><button id="tab-libero" role="tab" aria-selected="false" aria-controls="panel-libero" tabindex="-1">LIBERO</button><button id="tab-plus" role="tab" aria-selected="false" aria-controls="panel-plus" tabindex="-1">LIBERO-Plus</button></div>
-      <div id="panel-real" class="result-panel" role="tabpanel" aria-labelledby="tab-real" tabindex="0"><div class="result-summary"><div><span class="result-value">81.7<small>%</small></span><p>Mean real-world success</p></div><p>X-World succeeds in <strong>98 of 120 trials</strong> across six tasks. Each policy uses the same 20 predefined initial placements per task; X-World achieves the highest reported success rate on every task.</p></div><figure class="results-chart"><button class="figure-zoom" data-zoom="assets/images/real-world-results.webp" aria-label="Enlarge real-world success results"><img src="assets/images/real-world-results.webp" alt="Six original bar charts compare Genie-Envisioner, pi 0.5, X-VLA and X-World. X-World success rates are 80%, 75%, 75%, 95%, 80%, and 85%." width="2200" height="1542" loading="lazy"><span class="zoom-hint">View figure ↗</span></button><figcaption>Success fractions over 20 trials per policy and task, using the same predefined initial placements and evaluation protocol.</figcaption></figure></div>
+      <div id="panel-real" class="result-panel" role="tabpanel" aria-labelledby="tab-real" tabindex="0"><div class="result-summary"><div><span class="result-value">81.7<small>%</small></span><p>Side-mounted UR5e success</p></div><p>X-World succeeds in <strong>98 of 120 trials</strong> across six tasks on the side-mounted dual-arm UR5e. Each policy uses the same 20 predefined initial placements per task; X-World achieves the highest reported success rate on every task.</p></div><figure class="results-chart"><button class="figure-zoom" data-zoom="assets/images/real-world-results.webp" aria-label="Enlarge real-world success results"><img src="assets/images/real-world-results.webp" alt="Six original bar charts compare Genie-Envisioner, pi 0.5, X-VLA and X-World. X-World success rates are 80%, 75%, 75%, 95%, 80%, and 85%." width="2200" height="599" loading="lazy"><span class="zoom-hint">View figure ↗</span></button><figcaption>Success fractions over 20 trials per policy and task, using the same predefined initial placements and evaluation protocol.</figcaption></figure></div>
       <div id="panel-libero" class="result-panel" role="tabpanel" aria-labelledby="tab-libero" tabindex="0" hidden><div class="result-summary"><div><span class="result-value">98.5<small>%</small></span><p>Mean LIBERO success</p></div><p>Evaluated on Spatial, Object, Goal, and Long with 50 episodes for each of 10 tasks per suite. The reported comparison includes methods with different pretraining data and compute budgets.</p></div><div class="table-scroll" tabindex="0" role="region" aria-label="LIBERO results table"><table id="libero-table"><caption>Success rates (%) across the four LIBERO suites.</caption><thead><tr><th scope="col">Method</th><th scope="col">Spatial</th><th scope="col">Object</th><th scope="col">Goal</th><th scope="col">Long</th><th scope="col">Average</th></tr></thead><tbody></tbody></table></div><p class="result-note">X-World’s largest gain over X-VLA is on Spatial; X-VLA remains higher on Long. The small average gap motivates the distribution-shift evaluation.</p></div>
-      <div id="panel-plus" class="result-panel" role="tabpanel" aria-labelledby="tab-plus" tabindex="0" hidden><div class="result-summary"><div><span class="result-value">76.5<small>%</small></span><p>Zero-shot LIBERO-Plus success</p></div><p>The LIBERO-trained checkpoint is evaluated without further adaptation. Gains are strongest for robot, language, lighting, and layout changes; camera, background, and noise shifts remain challenging.</p></div><div class="table-scroll" tabindex="0" role="region" aria-label="LIBERO-Plus results table"><table id="plus-table"><caption>Success rates (%) across seven shifts (<a href="https://arxiv.org/abs/2510.13626" target="_blank" rel="noopener noreferrer">Fei et al., 2025</a>). The w variant omits wrist observations; m uses mixed-data supervised fine-tuning. OpenVLA-OFT+ is excluded because it is trained on LIBERO-Plus.</caption><thead><tr><th scope="col">Method</th><th scope="col">Camera</th><th scope="col">Robot</th><th scope="col">Language</th><th scope="col">Lighting</th><th scope="col">Background</th><th scope="col">Noise</th><th scope="col">Layout</th><th scope="col">Total</th></tr></thead><tbody></tbody></table></div></div>
-      <noscript><p>Read the <a href="assets/papers/X-World.pdf">paper PDF</a> for the full benchmark tables.</p></noscript>
+      <div id="panel-plus" class="result-panel" role="tabpanel" aria-labelledby="tab-plus" tabindex="0" hidden><div class="result-summary"><div><span class="result-value">76.5<small>%</small></span><p>Zero-shot LIBERO-Plus success</p></div><p>The LIBERO-trained checkpoint is evaluated without further adaptation. X-World scores 5.1 percentage points above X-VLA overall and leads the table on language, lighting, and layout shifts.</p></div><div class="table-scroll" tabindex="0" role="region" aria-label="LIBERO-Plus results table"><table id="plus-table"><caption>Success rates (%) across seven shifts (<a href="https://arxiv.org/abs/2510.13626" target="_blank" rel="noopener noreferrer">Fei et al., 2025</a>). The w variant omits wrist observations; m uses mixed-data supervised fine-tuning. OpenVLA-OFT+ is excluded because it is trained on LIBERO-Plus.</caption><thead><tr><th scope="col">Method</th><th scope="col">Camera</th><th scope="col">Robot</th><th scope="col">Language</th><th scope="col">Lighting</th><th scope="col">Background</th><th scope="col">Noise</th><th scope="col">Layout</th><th scope="col">Total</th></tr></thead><tbody></tbody></table></div></div>
+      <noscript><p>See the <a href="https://arxiv.org/abs/2611.33914">paper on arXiv</a> for the full benchmark tables.</p></noscript>
     </div></section>
 
-    <section class="section container" id="analysis"><div class="section-heading"><p class="eyebrow">04 / Understanding the transfer</p><h2>What makes the prior useful?</h2></div><div class="analysis-grid"><article><div class="finding-value">98.5% <span>→</span> 89.5%</div><h3>Video adaptation matters</h3><p>Removing Stage 1 lowers mean LIBERO success. The two pretraining stages interact: their effects are not simply additive.</p></article><article><div class="finding-value">98.5% <span>→</span> 83.1%</div><h3>Cross-view fusion matters</h3><p>Removing residual cross-view attention causes the largest drop among the reported component removals. On Fold Towel, success falls from 12/20 to 0/20.</p></article></div><details class="research-detail"><summary>Explore the full training and component ablations <span aria-hidden="true">+</span></summary><div class="detail-content"><div class="table-scroll" tabindex="0" role="region" aria-label="Ablation results table"><table id="ablation-table"><caption>LIBERO success rates (%). Stage 1: video adaptation; Stage 2: action pretraining.</caption><thead><tr><th scope="col">Setting</th><th scope="col">Spatial</th><th scope="col">Object</th><th scope="col">Goal</th><th scope="col">Long</th><th scope="col">Average</th></tr></thead><tbody></tbody></table></div><p>With video adaptation, action pretraining increases mean success from 97.4% to 98.5%. Without video adaptation, it lowers success from 92.1% to 89.5%. The aggregate results show an interaction, but do not establish its cause.</p></div></details><details class="research-detail"><summary>Explore view availability and real-time execution <span aria-hidden="true">+</span></summary><div class="detail-content"><figure><button class="figure-zoom" data-zoom="assets/images/view-and-prefix-analysis.webp" aria-label="Enlarge the view and action-prefix analysis"><img src="assets/images/view-and-prefix-analysis.webp" alt="Original analysis charts show 40%, 55%, 80%, and 80% success with one, two, three, and shuffled views, alongside the action-prefix sweep." loading="lazy" width="2200" height="785"><span class="zoom-hint">View figure ↗</span></button><figcaption>View availability is tested with the same checkpoint. These aggregate sweeps are descriptive; task selection, trial denominators, and seed variation are not specified in the records.</figcaption></figure><p><strong>46 ms cached model response · 91 ms deployed refresh · 30 Hz queued action execution.</strong> These measure different parts of the system. The selected six-action prefix spans 200 ms at 30 Hz.</p></div></details></section>
+    <section class="section container" id="analysis"><div class="section-heading"><h2>What makes the prior useful?</h2></div><div class="analysis-grid"><article><div class="finding-value">98.5% <span>→</span> 89.5%</div><h3>Video adaptation matters</h3><p>Removing Stage 1 lowers mean LIBERO success. The two pretraining stages interact: their effects are not simply additive.</p></article><article><div class="finding-value">98.5% <span>→</span> 83.1%</div><h3>Cross-view fusion matters</h3><p>Removing residual cross-view attention causes the largest drop among the reported component removals. On Fold Towel, success falls from 12/20 to 0/20.</p></article></div><details class="research-detail"><summary>Explore the full training and component ablations <span aria-hidden="true">+</span></summary><div class="detail-content"><div class="table-scroll" tabindex="0" role="region" aria-label="Ablation results table"><table id="ablation-table"><caption>LIBERO success rates (%). Stage 1: video adaptation; Stage 2: action pretraining.</caption><thead><tr><th scope="col">Setting</th><th scope="col">Spatial</th><th scope="col">Object</th><th scope="col">Goal</th><th scope="col">Long</th><th scope="col">Average</th></tr></thead><tbody></tbody></table></div><p>With video adaptation, action pretraining increases mean success from 97.4% to 98.5%. Without video adaptation, it lowers success from 92.1% to 89.5%. The aggregate results show an interaction, but do not establish its cause.</p></div></details><details class="research-detail"><summary>Explore view availability and real-time execution <span aria-hidden="true">+</span></summary><div class="detail-content"><figure><button class="figure-zoom" data-zoom="assets/images/view-and-prefix-analysis.webp" aria-label="Enlarge the view and action-prefix analysis"><img src="assets/images/view-and-prefix-analysis.webp" alt="Action-prefix sweep followed by 40%, 55%, 80%, and 80% success with one, two, three, and shuffled views, respectively." loading="lazy" width="2200" height="877"><span class="zoom-hint">View figure ↗</span></button><figcaption>The view-availability sweep uses the same checkpoint. The deployed six-action prefix reached 80% in the prefix-length sweep.</figcaption></figure><p><strong>46 ms cached model response (22 Hz) · 91 ms end-to-end refresh (11 Hz) · 30 Hz action execution.</strong> These measure different parts of the system. The selected six-action prefix spans 200 ms at 30 Hz.</p></div></details></section>
 
-    <section class="section platform-section"><div class="container platform-layout"><div><p class="eyebrow">05 / Real-world setup</p><h2>Two arms.<br>Three viewpoints.</h2><p>Two UR5e arms with Robotiq 2F85 grippers perform coordinated manipulation. A RealSense D455 observes the scene; two D405 wrist cameras capture local interactions.</p><p>Each task provides 30 minutes of VR teleoperation demonstrations. Data recording and action execution run at 30 Hz.</p><a class="text-link" href="#demos">Watch the six tasks <span aria-hidden="true">↓</span></a></div><figure><button class="figure-zoom" data-zoom="assets/images/robot-platform.webp" aria-label="Enlarge the dual-arm robot platform"><img src="assets/images/robot-platform.webp" alt="Annotated dual-arm UR5e setup with Robotiq grippers, two D405 wrist cameras, and a D455 scene camera." width="2200" height="1250" loading="lazy"><span class="zoom-hint">View figure ↗</span></button><figcaption>Dual-arm UR5e · One scene camera · Two wrist cameras</figcaption></figure></div></section>
+    <section class="section platform-section" id="platforms" aria-labelledby="platform-heading">
+      <div class="container">
+        <div class="section-heading">
+          <h2 id="platform-heading">Three real-robot configurations</h2>
+          <p class="section-lead">Both UR5e setups use Robotiq 2F85 grippers, two RealSense D405 wrist cameras, and a D455 third-person camera. The Unitree G1 uses an SV1-25 head camera and BrainCo Revo2 hands for whole-body manipulation.</p>
+        </div>
+        <div class="platform-grid">
+          <figure><button class="figure-zoom" data-zoom="assets/images/robot-platform.webp" aria-label="Enlarge the side-mounted dual-arm UR5e setup"><img src="assets/images/robot-platform.webp" alt="Two UR5e arms mounted on opposite sides of a work table, with a third-person camera and two wrist cameras." width="960" height="622" loading="lazy"><span class="zoom-hint">View figure ↗</span></button><figcaption><a href="#side-mounted-ur5e">Side-mounted dual-arm UR5e</a></figcaption></figure>
+          <figure><button class="figure-zoom" data-zoom="assets/images/robot-platform-shared-frame.webp" aria-label="Enlarge the shared-frame dual-arm UR5e setup"><img src="assets/images/robot-platform-shared-frame.webp" alt="Two UR5e arms mounted on the same frame, with a third-person camera and two wrist cameras." width="960" height="622" loading="lazy"><span class="zoom-hint">View figure ↗</span></button><figcaption><a href="#shared-frame-ur5e">Shared-frame dual-arm UR5e</a></figcaption></figure>
+          <figure><button class="figure-zoom" data-zoom="assets/images/robot-platform-g1.webp" aria-label="Enlarge the Unitree G1 setup"><img src="assets/images/robot-platform-g1.webp" alt="Unitree G1 humanoid with an SV1-25 head camera and BrainCo Revo2 hands." width="960" height="622" loading="lazy"><span class="zoom-hint">View figure ↗</span></button><figcaption><a href="#unitree-g1">Unitree G1</a></figcaption></figure>
+        </div>
+      </div>
+    </section>
 
-    <section class="section container" id="demos"><div class="section-heading"><p class="eyebrow">06 / Real-robot rollouts</p><h2>Six tasks. Coordinated actions.</h2><p class="section-lead">From object transfers and stacking to pouring and table clearing. These selected recordings illustrate X-World’s behavior; the quantitative results come from the full evaluation trials.</p></div><div class="demo-grid" id="demo-grid"></div><noscript><p><a href="assets/videos/pour-teapot.mp4">Watch the pouring demonstration</a>.</p></noscript></section>
+    <section class="section container" id="demos" aria-labelledby="demo-heading">
+      <div class="section-heading">
+        <h2 id="demo-heading">Real-robot demonstrations</h2>
+        <p class="section-lead">14 recorded rollouts across two dual-arm UR5e setups and a Unitree G1 humanoid.</p>
+        <nav class="demo-nav" aria-label="Jump to a robot platform">
+          <a href="#side-mounted-ur5e">Side-mounted UR5e <span>6</span></a>
+          <a href="#shared-frame-ur5e">Shared-frame UR5e <span>4</span></a>
+          <a href="#unitree-g1">Unitree G1 <span>4</span></a>
+        </nav>
+      </div>
+      <section class="demo-platform" id="side-mounted-ur5e" aria-labelledby="side-mounted-label">
+        <h3 id="side-mounted-label">Side-mounted dual-arm UR5e</h3>
+        <p>Representative rollouts from the six tasks in the quantitative evaluation.</p>
+        <div class="demo-grid"></div>
+      </section>
+      <section class="demo-platform" id="shared-frame-ur5e" aria-labelledby="shared-frame-label">
+        <h3 id="shared-frame-label">Shared-frame dual-arm UR5e</h3>
+        <p>Qualitative bimanual assembly and manipulation examples.</p>
+        <div class="demo-grid"></div>
+      </section>
+      <section class="demo-platform" id="unitree-g1" aria-labelledby="g1-label">
+        <h3 id="g1-label">Unitree G1</h3>
+        <p>Qualitative whole-body household manipulation examples.</p>
+        <div class="demo-grid"></div>
+      </section>
+      <noscript><p><a href="assets/videos/pour-teapot.mp4">Watch the side-mounted UR5e pour water</a>, <a href="assets/videos/towel-folding.mp4">the shared-frame UR5e fold a towel</a>, or <a href="assets/videos/load-towel-into-washer.mp4">Unitree G1 load a washer</a>.</p></noscript>
+    </section>
 
-    <section class="section predictions-section"><div class="container"><div class="section-heading"><p class="eyebrow">07 / Visual representations</p><h2>Learning across viewpoints.</h2><p class="section-lead">Future-video predictions illustrate the adapted representation across one, two, and three views. During control, X-World uses hidden features from a single backbone pass rather than decoding a future video.</p></div><details class="research-detail"><summary>View the multi-view future predictions <span aria-hidden="true">+</span></summary><div class="detail-content prediction-grid"><figure><button class="figure-zoom" data-zoom="assets/images/video-predictions.webp" aria-label="Enlarge variable-view video predictions"><img src="assets/images/video-predictions.webp" alt="One-, two-, and three-view predictions for can pickup, bowl transfer, and shorts grasping, at frames 8, 16, and 24 after the initial observation." width="1600" height="2368" loading="lazy"><span class="zoom-hint">View figure ↗</span></button><figcaption>Variable-view video prediction after adaptation.</figcaption></figure><figure><button class="figure-zoom" data-zoom="assets/images/real-world-predictions.webp" aria-label="Enlarge real-world video predictions"><img src="assets/images/real-world-predictions.webp" alt="Three-view predictions after real-world post-training for table clearing and block stacking." width="1600" height="2384" loading="lazy"><span class="zoom-hint">View figure ↗</span></button><figcaption>Real-world predictions after target-domain post-training.</figcaption></figure></div></details></div></section>
+    <section class="section predictions-section" id="predictions" aria-labelledby="predictions-heading">
+      <div class="container">
+        <div class="section-heading">
+          <h2 id="predictions-heading">Future-video predictions across viewpoints</h2>
+          <p class="section-lead">Given one observation time step and a language instruction, the video backbone predicts 24 future frames for the available camera views. In each example, read left to right from the observed frame to predictions at frames 8, 16, and 24. Rows show synchronized camera views.</p>
+        </div>
+        <div class="prediction-examples">
+          <figure>
+            <h3>After video adaptation</h3>
+            <button class="figure-zoom" data-zoom="assets/images/video-predictions.webp" aria-label="Enlarge predictions after video adaptation"><img src="assets/images/video-predictions.webp" alt="Six human and robot examples grouped by one, two, or three camera views. Each sequence shows the initial frame and predictions at frames 8, 16, and 24." width="1600" height="1274" loading="lazy"><span class="zoom-hint">View figure ↗</span></button>
+            <figcaption>The same adapted backbone handles different numbers of camera views. Examples include lifting a can with one view, moving a bowl with two views, and grasping a garment with three views.</figcaption>
+          </figure>
+          <figure>
+            <h3>After real-world post-training</h3>
+            <button class="figure-zoom" data-zoom="assets/images/real-world-predictions.webp" aria-label="Enlarge predictions after real-world post-training"><img src="assets/images/real-world-predictions.webp" alt="Three synchronized camera views show predicted frames for clearing a table and stacking colored blocks." width="1600" height="647" loading="lazy"><span class="zoom-hint">View figure ↗</span></button>
+            <figcaption>After joint post-training on robot teleoperation data, the backbone predicts how table clearing and block stacking unfold from two wrist cameras and a scene camera.</figcaption>
+          </figure>
+        </div>
+        <p class="prediction-note">These figures illustrate what the video backbone learns. During robot control, X-World feeds hidden features from a single backbone pass to the action expert.</p>
+      </div>
+    </section>
 
-    <section class="section container citation-section" id="BibTeX"><div class="section-heading"><p class="eyebrow">08 / Citation</p><h2>BibTeX</h2></div><div class="bibtex-box"><button id="copy-bibtex" type="button">Copy BibTeX</button><pre><code id="bibtex">@misc{gu2026xworld,
-  title = {X-World: Transferring Video Priors to
-           Variable-View Robot Control},
-  author = {Gu, Chun and Wei, Xiaofei and Chen, Yiming
-            and Zhang, Juntong and Zhang, Li},
-  year = {2026},
-  note = {Preprint}
+    <section class="section container citation-section" id="BibTeX"><div class="section-heading"><h2>BibTeX</h2></div><div class="bibtex-box"><button id="copy-bibtex" type="button">Copy BibTeX</button><pre><code id="bibtex">@article{gu2026xworld,
+  title={X-World: Transferring Video Priors to Cross-Embodiment Robot Control},
+  author={Gu, Chun and Wei, Xiaofei and Chen, Yiming and Zhang, Juntong and Zhang, Li},
+  journal={arXiv preprint},
+  year={2026},
 }</code></pre><p id="copy-status" class="sr-only" role="status" aria-live="polite"></p></div></section>
   </main>
-  <footer class="footer"><div class="container"><a class="footer-brand" href="#home">X-World<span>Video priors for robot control.</span></a><p><a href="https://github.com/LogosIntelligenceLab" target="_blank" rel="noopener">Logos Intelligence Lab</a> · Fudan University · Shanghai Innovation Institute</p><p class="design-credit">Project-page design inspired by <a href="https://logosroboticsgroup.github.io/TIDE/" target="_blank" rel="noopener">TIDE</a>. All X-World figures, results, and demonstrations are from the accompanying manuscript and supplementary material.</p><a class="back-top" href="#home">Back to top ↑</a></div></footer>
+  <footer class="footer"><div class="container"><a class="footer-brand" href="#home">X-World<span>Video priors for cross-embodiment robot control.</span></a><p><a href="https://github.com/LogosIntelligenceLab" target="_blank" rel="noopener">Logos Intelligence Lab</a> · Fudan University · Shanghai Innovation Institute</p><p class="design-credit">Project-page design inspired by <a href="https://logosroboticsgroup.github.io/TIDE/" target="_blank" rel="noopener">TIDE</a>. All X-World figures, results, and demonstrations are from the accompanying manuscript and supplementary material.</p><a class="back-top" href="#home">Back to top ↑</a></div></footer>
   <dialog id="figure-dialog" aria-label="Expanded research figure"><button class="dialog-close" type="button" aria-label="Close expanded figure">Close ×</button><img id="dialog-image" alt=""><p>Scroll to inspect · Press Esc to close</p></dialog>
 </body>
 </html>

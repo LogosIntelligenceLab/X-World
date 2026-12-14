@@ -1,12 +1,38 @@
 'use strict';
 
-const tasks = [
-  {slug:'stack-bowl-and-block', name:'Stack bowl & block', description:'Stack a side bowl onto the center bowl, then place a block into it.'},
-  {slug:'bottle-to-trash', name:'Bottle to trash', description:'Pick up scattered bottles and place them in the trash can.'},
-  {slug:'pour-teapot', name:'Pour teapot', description:'Pour water into a cup, then place the teapot and cup on a tray.'},
-  {slug:'bowl-to-tray', name:'Bowl to tray', description:'Move a bowl to the center, then transfer it into a tray with the other arm.'},
-  {slug:'stack-blocks', name:'Stack blocks', description:'Move blocks from the table to a tray and stack them.'},
-  {slug:'clear-table', name:'Clear table', description:'Place all objects on the table into a drawer.'}
+const platforms = [
+  {
+    id: 'side-mounted-ur5e',
+    name: 'Side-mounted dual-arm UR5e',
+    tasks: [
+      {slug: 'stack-bowl-and-block', name: 'Stack bowl & block', description: 'Stack a side bowl onto the center bowl, then place a block into it.'},
+      {slug: 'bottle-to-trash', name: 'Bottle to trash', description: 'Pick up scattered bottles and place them in the trash can.'},
+      {slug: 'pour-teapot', name: 'Pour teapot', description: 'Pour water into a cup, then place the teapot and cup on a tray.'},
+      {slug: 'bowl-to-tray', name: 'Bowl to tray', description: 'Move a bowl to the center, then transfer it into a tray with the other arm.'},
+      {slug: 'stack-blocks', name: 'Stack blocks', description: 'Move blocks from the table to a tray and stack them.'},
+      {slug: 'clear-table', name: 'Clear table', description: 'Place all objects on the table into a drawer.'}
+    ]
+  },
+  {
+    id: 'shared-frame-ur5e',
+    name: 'Shared-frame dual-arm UR5e',
+    tasks: [
+      {slug: 'bit-insertion', name: 'Insert a bit'},
+      {slug: 'towel-folding', name: 'Fold a towel'},
+      {slug: 'towel-hanging', name: 'Hang a towel'},
+      {slug: 'chain-packing', name: 'Pack a chain'}
+    ]
+  },
+  {
+    id: 'unitree-g1',
+    name: 'Unitree G1',
+    tasks: [
+      {slug: 'load-towel-into-washer', name: 'Load a towel into the washer', shortName: 'Load washer'},
+      {slug: 'put-towels-in-basket', name: 'Put towels in a basket', shortName: 'Towels in basket'},
+      {slug: 'retrieve-water-bottle', name: 'Retrieve a water bottle', description: 'Move the bottle from the fridge to the counter.'},
+      {slug: 'place-pillow-on-bed', name: 'Place a pillow on the bed', shortName: 'Place pillow'}
+    ]
+  }
 ];
 
 const libero = [
@@ -14,7 +40,7 @@ const libero = [
   ['SpatialVLA',88.2,89.9,78.6,55.5,78.1],['CoT-VLA',87.5,91.6,87.6,69.0,83.9],
   ['π₀-Fast',96.4,96.8,88.6,60.2,85.5],['GR00T-N1',94.4,97.6,93.0,90.6,93.9],
   ['π₀',98.0,96.8,94.4,88.4,94.4],['F1',98.2,97.8,95.4,91.3,95.7],
-  ['InternVLA-M1',98.0,99.0,93.8,92.6,95.9],['Discrete Diffusion VLA',97.2,98.6,97.4,92.0,96.3],
+  ['InternVLA-M1',98.0,99.0,93.8,92.6,95.9],
   ['Genie-Envisioner',98.2,97.6,95.8,94.4,96.5],['π₀.₅',98.8,98.2,98.0,92.4,96.9],
   ['GR00T-N1.6',97.7,98.5,97.5,94.4,97.0],['OpenVLA-OFT',97.6,98.4,97.9,94.5,97.1],
   ['X-VLA',98.2,98.6,97.8,97.6,98.1],['X-World',99.6,99.4,99.0,95.8,98.5]
@@ -25,6 +51,7 @@ const plus = [
   ['NORA',2.2,37.0,65.1,45.7,58.6,12.8,62.1,39.0],['WorldVLA',0.1,27.9,41.6,43.7,17.1,10.9,38.0,25.0],
   ['UniVLA',1.8,46.2,69.6,69.0,81.0,21.2,31.9,43.9],['π₀-Fast',65.1,21.6,61.0,73.2,73.2,74.4,68.8,61.6],
   ['RIPT-VLA',55.2,31.2,77.6,88.4,91.6,73.5,74.2,68.4],['OpenVLA-OFT (m)',55.6,21.7,81.0,92.7,91.0,78.6,68.7,67.9],
+  ['X-VLA',23.4,89.7,75.7,88.2,96.0,62.7,71.8,71.4],
   ['X-World',52.6,72.5,94.3,95.4,85.8,59.7,84.7,76.5]
 ];
 const ablations = [
@@ -45,7 +72,6 @@ const methodReferences = {
   'π₀': ['Black et al., 2024', 'https://arxiv.org/abs/2410.24164'],
   'F1': ['Lv et al., 2025', 'https://arxiv.org/abs/2509.06951'],
   'InternVLA-M1': ['InternVLA-M1 Contributors, 2025', 'https://arxiv.org/abs/2510.13778'],
-  'Discrete Diffusion VLA': ['Liang et al., 2025', 'https://arxiv.org/abs/2508.20072'],
   'Genie-Envisioner': ['Liao et al., 2025', 'https://arxiv.org/abs/2508.05635'],
   'π₀.₅': ['Physical Intelligence et al., 2025', 'https://arxiv.org/abs/2504.16054'],
   'GR00T-N1.6': ['GEAR Team et al., 2025', 'https://research.nvidia.com/labs/gear/gr00t-n1_6/'],
@@ -80,11 +106,20 @@ function populateTable(id, rows) {
 }
 populateTable('libero-table',libero); populateTable('plus-table',plus); populateTable('ablation-table',ablations);
 
-const grid = document.getElementById('demo-grid');
-tasks.forEach((task,index)=>{
-  const card=document.createElement('article'); card.className='demo-card';
-  card.innerHTML=`<header><span class="demo-number">${String(index+1).padStart(2,'0')}</span><div><h3>${task.name}</h3><p>${task.description}</p></div></header><video class="demo-video" controls playsinline preload="none" poster="assets/posters/${task.slug}.webp" aria-label="X-World demonstration: ${task.name}"><source src="assets/videos/${task.slug}.mp4" type="video/mp4">Your browser does not support inline video. Download the recording below.</video><div class="demo-meta"><span>X-World · Dual-arm UR5e · Original recording</span><a href="assets/videos/${task.slug}.mp4" download aria-label="Download ${task.name} video">Download ↗</a></div>`;
-  grid.append(card);
+platforms.forEach(platform => {
+  const grid = document.querySelector(`#${platform.id} .demo-grid`);
+  platform.tasks.forEach(task => {
+    const card = document.createElement('article');
+    card.className = 'demo-card';
+    const video = `assets/videos/${task.slug}.mp4`;
+    card.innerHTML = `
+      <header><div><h4>${task.name}</h4>${task.description ? `<p>${task.description}</p>` : ''}</div></header>
+      <video class="demo-video" controls controlslist="nodownload" playsinline preload="none" poster="assets/posters/${task.slug}.webp" aria-label="${platform.name}: ${task.name}">
+        <source src="${video}" type="video/mp4">
+        Your browser does not support inline video.
+      </video>`;
+    grid.append(card);
+  });
 });
 
 const heroVideo=document.getElementById('hero-video');
@@ -102,16 +137,53 @@ heroVideo.addEventListener('pause',syncPlaybackLabel);
 heroVideo.addEventListener('error',()=>{document.getElementById('hero-video-status').textContent='Video could not load. The poster is shown; try another task.';syncPlaybackLabel();});
 if(reducedMotion.matches){heroVideo.removeAttribute('autoplay');heroVideo.pause();}else{playHero();}
 playback.addEventListener('click',()=>{userPaused=!heroVideo.paused;if(userPaused) heroVideo.pause();else playHero();});
-document.querySelectorAll('[data-task]').forEach(button=>button.addEventListener('click',()=>{
-  if(button.getAttribute('aria-pressed')==='true')return;
-  const task=tasks.find(item=>item.slug===button.dataset.task);
-  document.querySelectorAll('[data-task]').forEach(item=>item.setAttribute('aria-pressed',String(item===button)));
-  heroVideo.poster=`assets/posters/${task.slug}.webp`; heroVideo.src=`assets/videos/${task.slug}.mp4`;
-  heroVideo.setAttribute('aria-label',`X-World real-robot demonstration: ${task.name}`);
-  document.getElementById('hero-task-name').textContent=task.name;
-  document.getElementById('hero-video-status').textContent=`Showing ${task.name}.`;
-  heroVideo.load(); playHero();
-}));
+const platformButtons = [...document.querySelectorAll('.platform-switcher button')];
+const featuredTasks = document.getElementById('featured-tasks');
+const featuredTaskName = document.getElementById('hero-task-name');
+const featuredPlatformName = document.getElementById('hero-platform');
+const featuredVideoStatus = document.getElementById('hero-video-status');
+const selectedTasks = new Map(platformButtons.map(button => [button.dataset.platform, button.dataset.defaultTask]));
+
+function showFeaturedTask(platform, task) {
+  heroVideo.poster = `assets/posters/${task.slug}.webp`;
+  heroVideo.src = `assets/videos/${task.slug}.mp4`;
+  heroVideo.setAttribute('aria-label', `X-World real-robot demonstration: ${task.name}`);
+  featuredTaskName.textContent = task.name;
+  featuredPlatformName.textContent = platform.name;
+  featuredVideoStatus.textContent = `Showing ${task.name} on ${platform.name}.`;
+  heroVideo.load();
+  playHero();
+}
+
+function renderFeaturedTasks(platform) {
+  featuredTasks.setAttribute('aria-label', `Featured videos on ${platform.name}`);
+  const buttons = platform.tasks.map(task => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = task.shortName || task.name;
+    button.setAttribute('aria-pressed', String(task.slug === selectedTasks.get(platform.id)));
+    button.setAttribute('aria-controls', 'hero-video');
+    button.addEventListener('click', () => {
+      if (task.slug === selectedTasks.get(platform.id)) return;
+      selectedTasks.set(platform.id, task.slug);
+      buttons.forEach(choice => choice.setAttribute('aria-pressed', String(choice === button)));
+      showFeaturedTask(platform, task);
+    });
+    return button;
+  });
+  featuredTasks.replaceChildren(...buttons);
+}
+
+platformButtons.forEach(button => {
+  const platform = platforms.find(item => item.id === button.dataset.platform);
+  if (button.getAttribute('aria-pressed') === 'true') renderFeaturedTasks(platform);
+  button.addEventListener('click', () => {
+    if (button.getAttribute('aria-pressed') === 'true') return;
+    platformButtons.forEach(choice => choice.setAttribute('aria-pressed', String(choice === button)));
+    renderFeaturedTasks(platform);
+    showFeaturedTask(platform, platform.tasks.find(task => task.slug === selectedTasks.get(platform.id)));
+  });
+});
 const heroObserver=new IntersectionObserver(entries=>{heroVisible=entries[0].isIntersecting;if(heroVisible)playHero();else heroVideo.pause();},{threshold:.08});
 heroObserver.observe(document.querySelector('.hero'));
 document.addEventListener('visibilitychange',()=>{if(document.hidden)heroVideo.pause();else playHero();});
