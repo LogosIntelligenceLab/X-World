@@ -8,8 +8,6 @@
 
 School of Data Science, Fudan University · Shanghai Innovation Institute · [Logos Intelligence Lab](https://github.com/LogosIntelligenceLab)
 
-Official project website and manuscript for X-World. The website includes benchmark and ablation results and 14 real-robot videos across side-mounted dual-arm UR5e, shared-frame dual-arm UR5e, and Unitree G1 setups.
-
 ## BibTeX
 
 If you find this project helpful, please consider citing our paper:
