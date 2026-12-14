@@ -6,8 +6,6 @@
 >
 > [Chun Gu](https://sulvxiangxin.github.io/), [Xiaofei Wei](https://waboutme.github.io/), [Yiming Chen](https://openreview.net/profile?id=~Yiming_Chen9), [Juntong Zhang](https://juntongz.github.io/), [Li Zhang](https://lzrobots.github.io/)
 
-School of Data Science, Fudan University · Shanghai Innovation Institute · [Logos Intelligence Lab](https://github.com/LogosIntelligenceLab)
-
 ## BibTeX
 
 If you find this project helpful, please consider citing our paper:
