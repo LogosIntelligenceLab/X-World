@@ -29,7 +29,7 @@ const platforms = [
     tasks: [
       {slug: 'load-towel-into-washer', name: 'Load a towel into the washer', shortName: 'Load washer'},
       {slug: 'put-towels-in-basket', name: 'Put towels in a basket', shortName: 'Towels in basket'},
-      {slug: 'retrieve-water-bottle', name: 'Retrieve a water bottle', description: 'Move the bottle from the fridge to the counter.'},
+      {slug: 'retrieve-water-bottle', name: 'Retrieve a water bottle'},
       {slug: 'place-pillow-on-bed', name: 'Place a pillow on the bed', shortName: 'Place pillow'}
     ]
   }
